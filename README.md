@@ -1,185 +1,141 @@
-# PaceCheck
+[PaceCheck-V7 README.md](https://github.com/user-attachments/files/36282661/PaceCheck-V7.README.md)
+<div align="center">
 
-A routine-based time tracker for Android. You set a weekday routine and a weekend routine, and PaceCheck measures how closely each day matches them. It suits students and anyone who wants to plan study, rest and idle time, then check what actually happened.
+# PaceCheck V7
+
+**Offline-first Android focus timer, routine planner, and distraction blocker built with Kotlin & Jetpack Compose.**
+
+[![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)](https://developer.android.com)
+[![Language](https://img.shields.io/badge/Language-Kotlin-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
+[![UI](https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/jetpack/compose)
+[![Storage](https://img.shields.io/badge/Storage-100%25%20Local%20%7C%20JSON-informational)](#data--privacy)
+
+[Download Latest APK](https://github.com/Ratul466/PaceCheck-V7/releases/latest) · [Features](#features) · [Architecture](#architecture) · [Build from Source](#build-from-source)
+
+</div>
+
+---
+
+## Overview
+
+**PaceCheck** (`com.me.focus`) is a native, local-first Android productivity companion designed to keep your daily schedule, focus sessions, and app habits aligned without accounts, subscriptions, or cloud sync.
+
+Instead of treating every hour the same, PaceCheck organizes your day around **Goal factors** (time you want to reach, like *Study* or *Rest*) and **Budget factors** (time you want to stay under, like *Idle*), pairing live session tracking with foreground distraction protection and scheduled routine blocks.
+
+---
 
 ## Features
 
-### Routines and factors
-- Split your day into **factors**. The defaults are **Study**, **Rest** and **Idle**.
-- Add, rename or remove factors (up to 12).
-- Each factor is a **goal** (reach the target) or a **budget** (stay under it).
-- Separate weekday and weekend targets, with selectable weekend days.
-- Optional day and night rhythm using wake-up time and bedtime.
-- Quick-apply presets: **Student**, **Balanced** and **Light**.
+### Custom Factors & Flexible Routines
+* **Editable Goal & Budget Factors:** Track built-in factors (*Study*, *Rest*, *Idle*) or create custom factors with personalized targets, weights, and deterministic color accents.
+* **Custom Weekend Masks:** Pick any combination of days (`Mon`–`Sun`) as your weekend schedule—no hardcoded Fri–Sat or Sat–Sun assumptions.
+* **Keyboard & Stepper Time Entry:** Adjust durations (`2h 30m`, `45m`, `120`) and clock times (`07:00`) via quick `-` / `+` steppers or direct numeric keyboard input.
+* **Routine Presets & Day/Night Rhythm:** Apply starter templates or configure weekday/weekend targets alongside wake and bedtime boundaries.
 
-### Time tracking
-- One-tap switching from the Today tab, Track tab or notification.
-- Elapsed time is calculated from saved timestamps, so it survives app closure and restarts.
-- Sessions stop at bedtime (with rhythm on) or after 18 hours.
-- Add forgotten time for today or yesterday.
-- Hold a goal factor for 0.8 s to credit the rest of its target. This can be undone.
+### Focus Tracking & Quick Logging
+* **Today Dashboard:** Live factor progress bars, stacked `FactorStrip` breakdowns, task-linked sessions, and one-tap Start/Stop controls.
+* **Long-Press Completion & Undo:** Long-press any factor card on *Today* to bank/mark it complete immediately, or long-press again (or tap **Undo**) to roll it back cleanly.
+* **Manual Quick-Log:** Add missed or offline time blocks directly to any factor or task in seconds.
 
-### Tasks and schedule
-- Tasks belong to a factor and can have a target time.
-- Hold a task to complete it. Any untracked part of its target is credited, and you can undo this.
-- Repeating time blocks (up to 60 blocks, 5 minutes to 12 hours each), which can be moved for a single day.
-- Missed-block reminders offer **Tomorrow**, **Later today** or **Skip today**.
+### Scheduled Routine Blocks & Smart Reminders
+* **Exact Time-Block Planning:** Assign specific factors and tasks to exact time windows (`HH:MM`–`HH:MM`) across selected days of the week.
+* **Actionable Notifications:**
+  * **Block Start:** Jump straight into tracking, snooze for 15 minutes, or skip for the day.
+  * **Missed Block Recovery:** Log the session manually, reschedule it to later today, move it to another day, or skip it.
 
-### App usage and distraction guard
-- View today's app usage and tag apps as **Study**, **Normal** or **Distracting**.
-- Common study and distracting apps are tagged by default.
-- A block screen can cover distracting apps while a guarded factor is running.
-- Without the overlay permission, the guard uses pop-up alerts instead.
+### Distraction Guard & Full-Screen App Blocking
+* **Foreground App Monitoring:** Detects when distracting apps are opened during active Goal sessions.
+* **System Overlay Blocker:** Displays a full-screen guard (`TYPE_APPLICATION_OVERLAY`) letting you return immediately to your active factor or grant a 1-minute temporary snooze.
+* **Fallback Notification Alerts:** Sends actionable distraction reminders with quiet-hours and cooldown support when overlay mode is disabled.
 
-### Alerts
-- Long-idle alert on budget factors (default: 30 minutes).
-- Prompt to switch timers when you are using a study app.
-- Evening check-in if the main goal is behind (needs the day and night rhythm).
-- Configurable sound, pop-ups, repeat interval, strict mode and daily goal.
-- Snooze for 10 minutes from supported alerts.
+### Usage & Day-by-Day Alignment Stats
+* **Daily Alignment Score:** Measures how closely your actual tracked time matches your planned Goal targets and Budget limits.
+* **Interactive Day-by-Day Slider:** Scrub across 7-day or 30-day windows (or tap any bar directly) to inspect individual days, factor splits, and distraction totals.
+* **Distraction Breakdown:** Tracks top distracting apps and calculates the percentage of study/focus time impacted by distractions.
 
-### Stats
-- Daily alignment score and streak.
-- Day-by-day history with a graph and date slider.
-- 7-day and 30-day summaries with trends, factor totals and weekday/weekend comparison.
-- Distracting-app time and openings.
-- Shareable text summary.
+### Personalization & Guided Setup
+* **Multi-Palette Theme Engine:** Switch across curated light and pure-black-friendly dark color palettes (`Forest`, `Clay`, `Sand`, `Plum`, `Slate`, `Cobalt`, `Moss`, `Ember`, and more).
+* **Step-by-Step Onboarding & Interactive Tutorial:** Guided initial setup for routines and Android permissions, followed by an interactive 4-step walkthrough that can be replayed anytime from Settings.
 
-### Setup and appearance
-- Three-step first-run setup and a short tutorial.
-- System, light and dark modes, with an optional pure black dark mode.
-- Six palettes: Ocean, Catppuccin, Green Apple, Lavender, Rose and Amber.
+---
 
-## How alignment is scored
+## Screenshots
 
-- Goal factors score by the fraction of the target reached. The first goal factor counts double.
-- Going over budgets can subtract up to 25 points.
-- A day counts toward your streak when it meets your daily goal (default: 80%).
+> *Add screenshots of `Today`, `Plan`, `Track`, `Usage`, and `Stats` here once captured from your device.*
 
-## Tech stack
+| Today | Plan & Blocks | Stats & Slider |
+| :---: | :---: | :---: |
+| *(Add screenshot)* | *(Add screenshot)* | *(Add screenshot)* |
 
-| Area | Used |
-|---|---|
-| Language | Kotlin 2.0.21 |
-| UI | Jetpack Compose (BOM 2024.10.01), Material 3 |
-| Activity | `androidx.activity:activity-compose` 1.9.3 |
-| Build | Gradle (Kotlin DSL), Android Gradle Plugin 8.7.3 |
-| Storage | `SharedPreferences` with JSON (`org.json`) |
-| Android SDK | Min 29 (Android 10), target and compile 35 |
+---
 
 ## Architecture
 
-- **`Store`** is the central data layer. It keeps an in-memory snapshot of frequently read data.
-- **UI state builders** (`Insights.kt`, `StatsData.kt`) prepare data for the Compose screens.
-- **`WatchService`** is a foreground service that checks usage, limits, reminders and the guard every 5 seconds.
-- **`DistractionGuard`** draws the block screen.
-- **`Alerts`** manages notifications and their actions.
+PaceCheck is built purely with native Android APIs and Jetpack Compose—avoiding heavy third-party database or networking dependencies:
+
+* **UI Layer:** Jetpack Compose + Material 3 with custom reusable primitives (`PaceCard`, `FactorStrip`, `BarChart`, `WeekendDayPicker`, `EditableDurationRow`, `EditableTimeRow`, `ScreenHeader`).
+* **State & Persistence (`Store.kt`):** Thread-safe single-source-of-truth store backed by synchronized `SharedPreferences` JSON serialization, supporting backward-compatible `v1` and `v2` routine schemas and full `exportJson` / `importJson` backups.
+* **Background Monitoring (`WatchService.kt`):** Foreground service leveraging `UsageStatsManager`, `WindowManager`, and `NotificationManager` for session tracking, routine block scheduling, and distraction enforcement.
 
 ```text
-.
-├── .github/workflows/build.yml    # APK build workflow
-├── app/
-│   ├── build.gradle.kts
-│   ├── pacecheck-debug.keystore   # Debug signing key
-│   └── src/main/
-│       ├── AndroidManifest.xml
-│       ├── java/com/me/focus/     # All Kotlin sources
-│       └── res/                   # Icons and themes
-├── build.gradle.kts
-├── gradle.properties
-└── settings.gradle.kts
+app/src/main/java/com/me/focus/
+├── MainActivity.kt       # App entry point, 5-tab navigation & tutorial host
+├── Store.kt              # Synchronized local storage, models, alignment math & JSON backup
+├── WatchService.kt       # Foreground usage polling, block attendance & distraction checks
+├── BlockOverlay.kt       # System alert window overlay for blocking distracting apps
+├── Alerts.kt             # Notification channels, quiet hours & actionable reminders
+├── Today.kt              # Daily dashboard, factor progress & long-press completion
+├── Plan.kt               # Routine editor, custom factor manager & scheduled blocks
+├── Timer.kt              # Active focus timer & factor/task session picker
+├── Tasks.kt              # Task management & factor linking
+├── Usage.kt              # App usage breakdown & study/distraction categorization
+├── Stats.kt              # Alignment bar charts, per-day slider & distraction analytics
+├── Onboarding.kt         # Multi-step initial setup & permission flow
+├── Tutorial.kt           # Interactive first-run spotlight walkthrough
+├── SettingsScreen.kt     # Theme palettes, alert toggles, permissions & backup import/export
+├── Components.kt         # Shared Compose cards, charts, pickers & dialogs
+└── Theme.kt              # Dynamic color palettes & typography
 ```
 
-Main source files in `com/me/focus/`:
+---
 
-| Files | Purpose |
-|---|---|
-| `MainActivity`, `FocusApp` | App entry, navigation, crash capture |
-| `Store`, `Factors`, `Schedule`, `Distraction` | Data models and storage |
-| `Today`, `TodayParts`, `Timer`, `Tasks` | Today, Track and task UI |
-| `Plan`, `PlanFactors`, `PlanSchedule` | Plan tab |
-| `Screen`, `Usage`, `UsageData` | Usage tab, app usage, permission state |
-| `Stats`, `StatsData`, `StatsExplorer` | Statistics |
-| `WatchService`, `Guard`, `Alerts` | Background checks, blocking, notifications |
-| `SettingsScreen`, `Onboarding`, `Tutorial` | Settings and first run |
-| `Theme`, `Components`, `Inputs`, `Hold` | Themes and shared UI |
+## Data & Privacy
 
-## Building
+* **100% On-Device:** All timers, routines, app-usage logs, and settings stay strictly on your phone.
+* **Portable Backups:** Export your complete history and configuration to a `.json` file anytime from **Settings**, and restore seamlessly on any device (including backward compatibility with older backup formats).
 
-### With GitHub Actions
-
-The **Build APK** workflow runs on pushes to `main` or `master`, and can be run manually.
-
-1. Open the **Actions** tab and select **Build APK**.
-2. Run the workflow, or open the latest successful run.
-3. Under **Artifacts**, download **PaceCheck-apk**.
-4. Extract the ZIP and install `PaceCheck.apk` on your phone.
-
-Artifacts are kept for 30 days.
-
-### Locally
-
-You need:
-- JDK 17
-- Android SDK with API 35
-- Gradle 8.9 (the repository has no Gradle wrapper)
-
-```bash
-gradle assembleDebug
-```
-
-The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
-
-To install on a connected device with USB debugging enabled:
-
-```bash
-gradle installDebug
-```
-
-### Signing
-
-Debug builds use `app/pacecheck-debug.keystore` if it exists, so new builds can install over older ones. Its password is visible in `app/build.gradle.kts`. It is not suitable as a private release key.
-
-## Data and backups
-
-- Data is stored on the device in `SharedPreferences`.
-- The app does not request the `INTERNET` permission.
-- The manifest does not disable Android Auto Backup, so Android may back up app data depending on device settings.
-- Per-app study history is kept for 120 days.
-
-**Export:** Settings → Export backup shares JSON text through the Android share sheet.
-
-**Restore:** Copy the backup text, then choose Settings → Restore backup.
-
-| Included in backup | Not included |
-|---|---|
-| Routines, factors, weekend days, rhythm | Theme and palette |
-| Tracked time, daily targets, typed entries | Alert, guard and daily goal settings |
-| Tasks and schedule | Tutorial status |
-| Study and distraction history | A currently running session |
-| Study and distracting app tags | Crash report |
-
-Restoring replaces existing data. Stop any running timer before exporting.
-
-## Permissions
-
+### Permissions Used
 | Permission | Purpose |
-|---|---|
-| `PACKAGE_USAGE_STATS` | App usage and foreground app detection |
-| `SYSTEM_ALERT_WINDOW` | Distraction block screen |
-| `POST_NOTIFICATIONS` | Alerts and quick-switch notification |
-| `USE_FULL_SCREEN_INTENT` | Pop-up alerts |
-| `VIBRATE` | Alert vibration |
-| `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE` | Background watcher |
-| `RECEIVE_BOOT_COMPLETED` | Restart the watcher after reboot |
-| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | Ask to run without battery restrictions |
+| :--- | :--- |
+| `PACKAGE_USAGE_STATS` | Detects foreground app activity to measure study/distraction usage during active sessions. |
+| `SYSTEM_ALERT_WINDOW` | Displays the optional full-screen distraction blocker overlay over distracting apps. |
+| `POST_NOTIFICATIONS` | Delivers ongoing timer controls, routine block reminders, and distraction alerts. |
+| `FOREGROUND_SERVICE` | Keeps active timers and block schedules reliable in the background. |
+| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | Prevents OEM battery savers from killing active focus tracking mid-session. |
 
-Usage access and display over other apps are granted in Android settings. The manifest also declares package queries for launcher and home apps.
+---
 
-Some phones may still restrict background activity, which can delay or stop alerts and blocking.
+## Build from Source
 
-## Project status
+### Prerequisites
+* **Android Studio** (Ladybug or newer) or **JDK 17+**
+* **Android SDK** (compileSdk 34+)
 
-- Current version: **4.0** (version code 4).
-- The build configuration and workflow produce a debug APK. No release signing is configured.
-- The repository includes no automated tests, license file or documented roadmap.
+### Steps
+```bash
+# 1. Clone the repository
+git clone https://github.com/Ratul466/PaceCheck-V7.git
+cd PaceCheck-V7
+
+# 2. Build the debug APK
+./gradlew :app:assembleDebug
+
+# Output APK location:
+# app/build/outputs/apk/debug/app-debug.apk
+```
+
+---
+
+## License
+
+Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for details.
